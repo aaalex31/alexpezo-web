@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Alex Pezo · Diseño y desarrollo de webs corporativas en Lima</title>
+<meta name="description" content="Alex Pezo, diseñador UX/UI en Lima. Diseño y desarrollo de webs corporativas claras, rápidas y pensadas en quien las usa.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" type="image/webp" href="assets/img/alex-pezo-800.webp" imagesrcset="assets/img/alex-pezo-400.webp 400w, assets/img/alex-pezo-600.webp 600w, assets/img/alex-pezo-800.webp 800w, assets/img/alex-pezo-1200.webp 1200w" imagesizes="(min-width: 1024px) calc((361px + (100vw - 1440px) * 0.08125) * 0.92), 68vw">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/css/main.css?v=87">
+<script>document.documentElement.classList.add('js');</script>
+<script src="assets/js/vendor/lenis.min.js" defer></script>
+<script src="assets/js/main.js?v=82" defer></script>
+</helmet>
+<header class="site-header">
+  <nav class="nav" data-nav aria-label="Principal">
+    <div class="nav__bar">
+      <a class="nav__brand" href="#inicio" aria-label="Alex Pezo, ir al inicio">
+        <span class="nav__brand-inner">
+          <span class="nav__logo"><img src="assets/img/logo.svg" alt="" width="28" height="16"></span>
+          <span class="nav__name">Alex Pezo</span>
+        </span>
+      </a>
+      <button class="nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
+        <span class="nav__toggle-line"></span>
+        <span class="nav__toggle-line"></span>
+      </button>
+      <div class="nav__cta">
+        <a class="btn-sm" href="#contacto">Cotizar proyecto</a>
+      </div>
+    </div>
+    <div class="nav__menu" id="nav-menu" data-nav-menu>
+      <ul class="nav__list">
+        <li><a href="#inicio" aria-current="page" style="--i:0">Inicio</a></li>
+        <li><a href="#servicios" style="--i:1">Servicios</a></li>
+        <li><a href="Proyectos.dc.html" style="--i:2">Proyectos</a></li>
+        <li><a href="Sobre%20mi.dc.html" style="--i:3">Sobre mí</a></li>
+        <li><a href="Contacto.dc.html" style="--i:4">Contacto</a></li>
+      </ul>
+      <a class="btn btn--block nav__menu-cta" href="#contacto">
+        <span class="btn__label">Cotizar proyecto</span>
+        <span class="btn__icon" aria-hidden="true"><img src="assets/img/arrow-right.svg" alt="" width="16" height="16"><img src="assets/img/arrow-right.svg" alt="" width="16" height="16"></span>
+      </a>
+      <div class="nav__foot">
+        <ul class="social">
+          <li><a href="https://www.linkedin.com/in/TU-USUARIO/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a></li>
+          <li><a href="https://www.behance.net/TU-USUARIO" target="_blank" rel="noopener" aria-label="Behance">Bē</a></li>
+          <li><a href="https://wa.me/51922137409" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="assets/img/icon-whatsapp.svg" alt="" width="18" height="18"></a></li>
+        </ul>
+        <p class="nav__copy">© 2026 Alex Pezo</p>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
+<main id="main">
+  <section class="hero" id="inicio" aria-labelledby="hero-h1">
+    <div class="hero__heading">
+      <p class="hero__title" id="hero-title" data-reveal="lines">
+        <span class="line"><span style="--i:0">Webs que</span></span>
+        <span class="line"><span style="--i:1">funcionan</span></span>
+      </p>
+      <div class="hero__title hero__title--clone hero__title--neg" aria-hidden="true" data-reveal-follow="hero-title" data-clip-to=".hero__media">
+        <span class="line"><span style="--i:0">Webs que</span></span>
+        <span class="line"><span style="--i:1">funcionan</span></span>
+      </div>
+      <div class="hero__title hero__title--clone hero__title--white" aria-hidden="true" data-reveal-follow="hero-title" data-clip-to=".hero__media">
+        <span class="line"><span style="--i:0">Webs que</span></span>
+        <span class="line"><span style="--i:1">funcionan</span></span>
+      </div>
+    </div>
+    <div class="hero__content">
+      <span class="hero__rule" data-reveal="rule" style="--d:0.3s" aria-hidden="true"></span>
+      <div class="hero__body">
+        <h1 class="hero__subtitle" id="hero-h1" data-reveal="lines" data-split style="--d:0.3s">Diseño y desarrollo de webs corporativas en Lima</h1>
+        <p class="hero__text" data-reveal="lines" data-split style="--d:0.45s">Hola, soy Alex Pezo, diseñador UX/UI. Webs claras, rápidas y pensadas en quien las usa.</p>
+        <div class="hero__actions reveal-mask" data-reveal style="--d:0.6s">
+          <a class="btn reveal-inner" href="#contacto">
+            <span class="btn__label">Cotizar proyecto</span>
+            <span class="btn__icon" aria-hidden="true"><img src="assets/img/arrow-right.svg" alt="" width="16" height="16"><img src="assets/img/arrow-right.svg" alt="" width="16" height="16"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <figure class="hero__media" data-reveal="image" style="--d:0.2s">
+      <img srcSet="assets/img/alex-pezo-400.webp 400w, assets/img/alex-pezo-600.webp 600w, assets/img/alex-pezo-800.webp 800w, assets/img/alex-pezo-1200.webp 1200w" sizes="(min-width: 1024px) calc((361px + (100vw - 1440px) * 0.08125) * 0.92), 68vw" src="assets/img/alex-pezo-800.webp" width="800" height="800" alt="Retrato en blanco y negro de Alex Pezo, diseñador UX/UI, con lentes y polo negro, de brazos cruzados mirando hacia un lado" fetchpriority="high" decoding="async">
+    </figure>
+  </section>
+  <section class="services" id="servicios" aria-labelledby="servicios-title">
+    <div class="services__inner">
+      <div class="services__aside">
+        <div class="services__head">
+          <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>[Servicios]</p>
+          <h2 class="services__title" id="servicios-title" data-reveal="lines" data-split>Qué hago</h2>
+          <p class="services__desc body-lg">Diseño y desarrollo webs corporativas y landing pages para empresas en Lima. También diseño interfaces y audito webs existentes para que conviertan mejor.</p>
+        </div>
+        <div class="services__foot">
+          <p class="services__foot-title">¿No sabes qué necesitas?</p>
+          <p class="services__foot-text body-lg">Escríbeme y lo vemos juntos.</p>
+          <div class="services__foot-actions">
+            <a class="btn" href="#contacto">
+              <span class="btn__label">Conversemos</span>
+              <span class="btn__icon" aria-hidden="true"><img src="assets/img/arrow-right.svg" alt="" width="16" height="16"><img src="assets/img/arrow-right.svg" alt="" width="16" height="16"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="services__list">
+      <article class="service">
+        <header class="service__head" data-reveal>
+          <div class="reveal-mask"><span class="service__num reveal-inner">01.</span></div>
+          <div class="reveal-mask"><h3 class="service__title reveal-inner" style="--d:0.08s">Web corporativa</h3></div>
+        </header>
+        <div class="service__media">
+          <figure class="service__img" data-reveal="image" data-reveal-from="half" style="--d:0s">
+            <img src="assets/img/servicio-web-corporativa-1.webp" srcSet="assets/img/servicio-web-corporativa-1-600.webp 600w, assets/img/servicio-web-corporativa-1.webp 1200w" sizes="(min-width: 1024px) calc((100vw - (488px + (100vw - 1440px) * 0.3333) - (32px + (100vw - 1440px) * 0.0333)) / 2), 50vw" width="1200" height="800" alt="Web corporativa de ESE LATAM en laptop y celular" loading="lazy" decoding="async">
+          </figure>
+          <figure class="service__img" data-reveal="image" data-reveal-from="half" style="--d:0.1s">
+            <img src="assets/img/servicio-web-corporativa-2.webp" srcSet="assets/img/servicio-web-corporativa-2-600.webp 600w, assets/img/servicio-web-corporativa-2.webp 1200w" sizes="(min-width: 1024px) calc((100vw - (488px + (100vw - 1440px) * 0.3333) - (32px + (100vw - 1440px) * 0.0333)) / 2), 50vw" width="1200" height="800" alt="Web corporativa de COPAM en laptop y celular" loading="lazy" decoding="async">
+          </figure>
+        </div>
+        <div class="service__body">
+          <p class="service__desc body-lg">Una web que presenta a tu empresa con claridad y convierte visitas en clientes. Diseño a medida y desarrollo completo: rápida, optimizada para Google y fácil de actualizar por tu equipo.</p>
+          <p class="service__price"><span class="reveal-mask" data-reveal><span class="reveal-inner">Desde S/ 3,500</span></span></p>
+          <div class="service__tags">
+            <ul class="tag-list" data-reveal="tags">
+              <li><span class="tag">Diseño a medida</span></li>
+              <li><span class="tag">Autoadministrable</span></li>
+              <li><span class="tag">SEO base</span></li>
+              <li><span class="tag">Responsive</span></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article class="service">
+        <header class="service__head" data-reveal>
+          <div class="reveal-mask"><span class="service__num reveal-inner">02.</span></div>
+          <div class="reveal-mask"><h3 class="service__title reveal-inner" style="--d:0.08s">Landing page</h3></div>
+        </header>
+        <div class="service__media">
+          <figure class="service__img" data-reveal="image" data-reveal-from="half" style="--d:0s">
+            <img src="assets/img/placeholder.svg" srcSet="assets/img/placeholder.svg 16w" sizes="(min-width: 1024px) calc((100vw - (488px + (100vw - 1440px) * 0.3333) - (32px + (100vw - 1440px) * 0.0333)) / 2), 50vw" width="610" height="320" alt="" loading="lazy" decoding="async">
+          </figure>
+          <figure class="service__img" data-reveal="image" data-reveal-from="half" style="--d:0.1s">
+            <img src="assets/img/placeholder.svg" srcSet="assets/img/placeholder.svg 16w" sizes="(min-width: 1024px) calc((100vw - (488px + (100vw - 1440px) * 0.3333) - (32px + (100vw - 1440px) * 0.0333)) / 2), 50vw" width="610" height="320" alt="" loading="lazy" decoding="async">
+          </figure>
+        </div>
+        <div class="service__body">
+          <p class="service__desc body-lg">Una página enfocada en una sola cosa: que te escriban. Ideal para campañas en Meta o Google, con mensaje directo, carga rápida y contacto por WhatsApp o formulario en un clic.</p>
+          <p class="service__price"><span class="reveal-mask" data-reveal><span class="reveal-inner">Desde S/ 800</span></span></p>
+          <div class="service__tags">
+            <ul class="tag-list" data-reveal="tags">
+              <li><span class="tag">Conversión</span></li>
+              <li><span class="tag">WhatsApp</span></li>
+              <li><span class="tag">Campañas</span></li>
+              <li><span class="tag">Responsive</span></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article class="service">
+        <header class="service__head" data-reveal>
+          <div class="reveal-mask"><span class="service__num reveal-inner">03.</span></div>
+          <div class="reveal-mask"><h3 class="service__title reveal-inner" style="--d:0.08s">Diseño UX/UI</h3></div>
+        </header>
+        <div class="service__media">
+          <figure class="service__img" data-reveal="image" data-reveal-from="half" style="--d:0s">
+            <img src="assets/img/servicio-diseno-ux-ui-1.webp" srcSet="assets/img/servicio-diseno-ux-ui-1-600.webp 600w, assets/img/servicio-diseno-ux-ui-1.webp 1200w" sizes="(min-width: 1024px) calc((100vw - (488px + (100vw - 1440px) * 0.3333) - (32px + (100vw - 1440px) * 0.0333)) / 2), 50vw" width="1200" height="800" alt="Flujo de pantallas de la calculadora VALORA en celulares" loading="lazy" decoding="async">
+          </figure>
+          <figure class="service__img" data-reveal="image" data-reveal-from="half" style="--d:0.1s">
+            <img src="assets/img/servicio-diseno-ux-ui-2.webp" srcSet="assets/img/servicio-diseno-ux-ui-2-600.webp 600w, assets/img/servicio-diseno-ux-ui-2.webp 1200w" sizes="(min-width: 1024px) calc((100vw - (488px + (100vw - 1440px) * 0.3333) - (32px + (100vw - 1440px) * 0.0333)) / 2), 50vw" width="1200" height="800" alt="Design system de VALORA con colores, tipografía y componentes" loading="lazy" decoding="async">
+          </figure>
+        </div>
+        <div class="service__body">
+          <p class="service__desc body-lg">Tu web o plataforma diseñada en Figma, lista para que tu equipo la desarrolle. Flujos pensados en tus usuarios, una interfaz consistente y componentes que ahorran tiempo de desarrollo.</p>
+          <p class="service__price"><span class="reveal-mask" data-reveal><span class="reveal-inner">Desde S/ 1,600</span></span></p>
+          <div class="service__tags">
+            <ul class="tag-list" data-reveal="tags">
+              <li><span class="tag">Figma</span></li>
+              <li><span class="tag">Wireframes</span></li>
+              <li><span class="tag">Interfaz</span></li>
+              <li><span class="tag">Componentes</span></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article class="service">
+        <header class="service__head" data-reveal>
+          <div class="reveal-mask"><span class="service__num reveal-inner">04.</span></div>
+          <div class="reveal-mask"><h3 class="service__title reveal-inner" style="--d:0.08s">Auditoría UX</h3></div>
+        </header>
+        <div class="service__media">
+          <figure class="service__img" data-reveal="image" data-reveal-from="half" style="--d:0s">
+            <img src="assets/img/servicio-auditoria-ux-1.webp" srcSet="assets/img/servicio-auditoria-ux-1-600.webp 600w, assets/img/servicio-auditoria-ux-1.webp 1200w" sizes="(min-width: 1024px) calc((100vw - (488px + (100vw - 1440px) * 0.3333) - (32px + (100vw - 1440px) * 0.0333)) / 2), 50vw" width="1200" height="800" alt="Web analizada con los problemas de usabilidad marcados" loading="lazy" decoding="async">
+          </figure>
+          <figure class="service__img" data-reveal="image" data-reveal-from="half" style="--d:0.1s">
+            <img src="assets/img/servicio-auditoria-ux-2.webp" srcSet="assets/img/servicio-auditoria-ux-2-600.webp 600w, assets/img/servicio-auditoria-ux-2.webp 1200w" sizes="(min-width: 1024px) calc((100vw - (488px + (100vw - 1440px) * 0.3333) - (32px + (100vw - 1440px) * 0.0333)) / 2), 50vw" width="1200" height="800" alt="Informe de auditoría UX con hallazgos priorizados y puntajes" loading="lazy" decoding="async">
+          </figure>
+        </div>
+        <div class="service__body">
+          <p class="service__desc body-lg">Descubre por qué tu web no genera contactos. Reviso usabilidad, contenido y velocidad, y te entrego una lista de mejoras priorizadas que puedes aplicar de inmediato.</p>
+          <p class="service__price"><span class="reveal-mask" data-reveal><span class="reveal-inner">Desde S/ 500</span></span></p>
+          <div class="service__tags">
+            <ul class="tag-list" data-reveal="tags">
+              <li><span class="tag">Usabilidad</span></li>
+              <li><span class="tag">Informe</span></li>
+              <li><span class="tag">Mejoras priorizadas</span></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      </div>
+    </div>
+  </section>
+  <section class="projects grain" id="proyectos" data-cursor="light" aria-labelledby="proyectos-title">
+    <div class="projects__inner">
+      <div class="projects__head">
+        <div class="projects__titles">
+          <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>[Proyectos]</p>
+          <h2 class="services__title" id="proyectos-title" data-reveal="lines" data-split>Proyectos</h2>
+        </div>
+        <p class="projects__intro body-lg">Webs corporativas y productos digitales diseñados en NERD Agencia. Mi rol en todos: diseño UX/UI.</p>
+      </div>
+      <div class="projects__grid">
+        <div class="projects__row">
+          <a class="project-card" href="Proyecto%20ESE%20LATAM.dc.html" data-reveal="image" style="--d:0s">
+            <figure class="project-card__media">
+              <img src="assets/img/placeholder-dark.svg" srcSet="assets/img/placeholder-dark.svg 16w" sizes="(min-width: 1024px) calc((100vw - 2 * (32px + (100vw - 1440px) * 0.0333)) * 0.48), 100vw" width="900" height="420" alt="Portada del proyecto Fondo Social La Granja: fondo social" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-card__meta">
+              <h3 class="project-card__name">Fondo Social La Granja</h3>
+              <span class="project-card__cat">Fondo social</span>
+            </div>
+          </a>
+          <a class="project-card" href="Proyecto%20ESE%20LATAM.dc.html" data-reveal="image" style="--d:0.1s">
+            <figure class="project-card__media">
+              <img src="assets/img/placeholder-dark.svg" srcSet="assets/img/placeholder-dark.svg 16w" sizes="(min-width: 1024px) calc((100vw - 2 * (32px + (100vw - 1440px) * 0.0333)) * 0.48), 100vw" width="900" height="420" alt="Portada del proyecto VALORA: calculadora web" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-card__meta">
+              <h3 class="project-card__name">VALORA</h3>
+              <span class="project-card__cat">Calculadora web</span>
+            </div>
+          </a>
+          <a class="project-card" href="Proyecto%20ESE%20LATAM.dc.html" data-reveal="image" style="--d:0.2s">
+            <figure class="project-card__media">
+              <img src="assets/img/placeholder-dark.svg" srcSet="assets/img/placeholder-dark.svg 16w" sizes="(min-width: 1024px) calc((100vw - 2 * (32px + (100vw - 1440px) * 0.0333)) * 0.48), 100vw" width="900" height="420" alt="Portada del proyecto Lumenti: salud mental" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-card__meta">
+              <h3 class="project-card__name">Lumenti</h3>
+              <span class="project-card__cat">Salud mental</span>
+            </div>
+          </a>
+        </div>
+        <div class="projects__row">
+          <a class="project-card" href="Proyecto%20ESE%20LATAM.dc.html" data-reveal="image" style="--d:0s">
+            <figure class="project-card__media">
+              <img src="assets/img/placeholder-dark.svg" srcSet="assets/img/placeholder-dark.svg 16w" sizes="(min-width: 1024px) calc((100vw - 2 * (32px + (100vw - 1440px) * 0.0333)) * 0.48), 100vw" width="900" height="420" alt="Portada del proyecto [NOMBRE DEL PROYECTO]" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-card__meta">
+              <h3 class="project-card__name">[NOMBRE DEL PROYECTO]</h3>
+              <span class="project-card__cat">[CATEGORÍA]</span>
+            </div>
+          </a>
+          <a class="project-card" href="Proyecto%20ESE%20LATAM.dc.html" data-reveal="image" style="--d:0.1s">
+            <figure class="project-card__media">
+              <img src="assets/img/placeholder-dark.svg" srcSet="assets/img/placeholder-dark.svg 16w" sizes="(min-width: 1024px) calc((100vw - 2 * (32px + (100vw - 1440px) * 0.0333)) * 0.48), 100vw" width="900" height="420" alt="Portada del proyecto Minera Santander: web corporativa" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-card__meta">
+              <h3 class="project-card__name">Minera Santander</h3>
+              <span class="project-card__cat">Web corporativa</span>
+            </div>
+          </a>
+          <a class="project-card" href="Proyecto%20ESE%20LATAM.dc.html" data-reveal="image" style="--d:0.2s">
+            <figure class="project-card__media">
+              <img src="assets/img/placeholder-dark.svg" srcSet="assets/img/placeholder-dark.svg 16w" sizes="(min-width: 1024px) calc((100vw - 2 * (32px + (100vw - 1440px) * 0.0333)) * 0.48), 100vw" width="900" height="420" alt="Portada del proyecto Templo Solar: e-commerce" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-card__meta">
+              <h3 class="project-card__name">Templo Solar</h3>
+              <span class="project-card__cat">E-commerce</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="about" id="sobre-mi" aria-labelledby="sobre-mi-title">
+    <div class="about__marquee marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group"><span class="marquee__item">Alex Pezo</span><span class="marquee__item">Alex Pezo</span></div>
+        <div class="marquee__group"><span class="marquee__item">Alex Pezo</span><span class="marquee__item">Alex Pezo</span></div>
+      </div>
+    </div>
+    <div class="about__content">
+      <figure class="about__photo" data-reveal="image">
+        <img src="assets/img/placeholder.svg" srcSet="assets/img/placeholder.svg 16w" sizes="(min-width: 1024px) calc(400px + (100vw - 1440px) * 0.1667), 300px" width="480" height="480" alt="Foto de Alex Pezo, diseñador UX/UI en Lima" loading="lazy" decoding="async">
+      </figure>
+      <div class="about__name reveal-clip" data-reveal><h2 class="reveal-inner" id="sobre-mi-title">Alex Pezo</h2></div>
+      <div class="about__place reveal-clip" data-reveal><p class="reveal-inner" style="--d:0.08s">Lima, PE</p></div>
+      <p class="about__quote body-lg" data-reveal="lines" data-split style="--d:0.16s">Creo que una web se mide por cómo se ve, cómo se usa, qué tan memorable resulta y, sobre todo, por lo que logra.</p>
+    </div>
+  </section>
+  <section class="process" id="proceso" aria-labelledby="proceso-title">
+    <div class="process__inner">
+      <div class="process__head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>[Proceso]</p>
+          <h2 class="services__title" id="proceso-title" data-reveal="lines" data-split>Cómo trabajo</h2>
+        </div>
+        <p class="process__intro body-lg">Un proceso simple, sin intermediarios: hablas directo con quien diseña y desarrolla tu web.</p>
+      </div>
+      <div class="process__stage" data-process-stage>
+        <div class="process__sticky" data-process-sticky>
+          <div class="process__cards">
+            <article class="process-card grain" data-process-card data-cursor="light" style="--i:0">
+              <img class="process-card__icon" src="assets/img/proceso-entender-112.webp" srcSet="assets/img/proceso-entender-112.webp 1x, assets/img/proceso-entender-224.webp 2x" width="112" height="112" alt="" loading="lazy" decoding="async">
+              <span class="process-card__num">01</span>
+              <h3 class="process-card__title">Entender</h3>
+              <p class="process-card__desc body-lg">Conversamos sobre tu negocio, tus clientes y qué necesita lograr la web. Con eso cerramos alcance, tiempos y precio.</p>
+            </article>
+            <article class="process-card grain" data-process-card data-cursor="light" style="--i:1">
+              <img class="process-card__icon" src="assets/img/proceso-disenar-112.webp" srcSet="assets/img/proceso-disenar-112.webp 1x, assets/img/proceso-disenar-224.webp 2x" width="112" height="112" alt="" loading="lazy" decoding="async">
+              <span class="process-card__num">02</span>
+              <h3 class="process-card__title">Diseñar y desarrollar</h3>
+              <p class="process-card__desc body-lg">Estructura y diseño pensados para que te entiendan a la primera, y un desarrollo rápido y adaptado a celular.</p>
+            </article>
+            <article class="process-card grain" data-process-card data-cursor="light" style="--i:2">
+              <img class="process-card__icon" src="assets/img/proceso-lanzar-112.webp" srcSet="assets/img/proceso-lanzar-112.webp 1x, assets/img/proceso-lanzar-224.webp 2x" width="112" height="112" alt="" loading="lazy" decoding="async">
+              <span class="process-card__num">03</span>
+              <h3 class="process-card__title">Lanzar y acompañar</h3>
+              <p class="process-card__desc body-lg">Publicamos tu web, te enseño a editarla y quedo disponible para soporte o mantenimiento.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="contact" id="contacto" aria-labelledby="contacto-title">
+    <figure class="contact__bg" data-parallax="0.15" aria-hidden="true">
+      <img src="assets/img/contacto-fondo-1920.webp" srcSet="assets/img/contacto-fondo-800.webp 800w, assets/img/contacto-fondo-1280.webp 1280w, assets/img/contacto-fondo-1920.webp 1920w, assets/img/contacto-fondo-2560.webp 2560w" sizes="100vw" width="1920" height="1280" alt="" loading="lazy" decoding="async">
+    </figure>
+    <div class="contact__card-wrap reveal-clip" data-reveal>
+      <div class="contact__card reveal-inner">
+        <h2 class="contact__title" id="contacto-title" data-reveal="lines" data-split>Hablemos de tu proyecto</h2>
+        <p class="contact__text">Cuéntame qué necesitas y te respondo con una propuesta a tu medida.</p>
+        <form class="form contact__form" method="post" action="" data-validate data-success="Gracias.dc.html">
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="cf-nombre">Nombre</label>
+              <input class="control field__control" id="cf-nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required data-error="cf-nombre-error">
+              <p class="field__error" id="cf-nombre-error">Este campo es obligatorio</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="cf-empresa">Empresa</label>
+              <input class="control field__control" id="cf-empresa" name="empresa" type="text" autocomplete="organization" placeholder="Nombre de tu empresa">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="cf-correo">Correo</label>
+            <input class="control field__control" id="cf-correo" name="correo" type="email" autocomplete="email" inputMode="email" placeholder="tu@empresa.com" required data-error="cf-correo-error">
+            <p class="field__error" id="cf-correo-error">Este campo es obligatorio</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="cf-servicio">¿Qué necesitas?</label>
+            <div data-select>
+              <select class="control field__control" id="cf-servicio" name="servicio">
+                <option value="">Selecciona un servicio</option>
+                <option value="web-corporativa">Web corporativa</option>
+                <option value="landing-page">Landing page</option>
+                <option value="diseno-ux-ui">Diseño UX/UI</option>
+                <option value="auditoria-ux">Auditoría UX</option>
+                <option value="asesoria">Aún no lo sé, quiero asesoría</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="cf-mensaje">Mensaje</label>
+            <textarea class="control field__control" id="cf-mensaje" name="mensaje" placeholder="Cuéntame sobre tu proyecto"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="cf-website">Sitio web</label>
+            <input id="cf-website" name="website" type="text" tabIndex="-1" autocomplete="off">
+          </div>
+          <div class="form__check">
+            <label class="check" for="cf-privacidad">
+              <input class="check__input" id="cf-privacidad" name="privacidad" type="checkbox" value="1" required data-error="cf-privacidad-error">
+              <span class="check__box" aria-hidden="true"><img src="assets/img/check.svg" alt="" width="12" height="12"></span>
+              <span class="check__text">Entiendo que mis datos se usarán solo para responder a mi consulta.</span>
+            </label>
+            <p class="field__error" id="cf-privacidad-error">Este campo es obligatorio</p>
+          </div>
+          <div class="form__submit">
+            <button class="btn btn--full" type="submit">
+              <span class="btn__label">Enviar mensaje</span>
+              <span class="btn__icon" aria-hidden="true"><img src="assets/img/arrow-right.svg" alt="" width="16" height="16"><img src="assets/img/arrow-right.svg" alt="" width="16" height="16"><span class="btn__spinner"></span></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer grain" data-cursor="light">
+  <div class="footer__top">
+    <p class="footer__brand">Alex Pezo</p>
+    <nav class="footer__nav" aria-label="Footer">
+      <ul data-reveal>
+          <li class="reveal-clip"><a class="reveal-inner" href="#inicio" style="--d:0.00s"><span data-roll>Inicio</span></a></li>
+          <li class="reveal-clip"><a class="reveal-inner" href="#servicios" style="--d:0.06s"><span data-roll>Servicios</span></a></li>
+          <li class="reveal-clip"><a class="reveal-inner" href="Proyectos.dc.html" style="--d:0.12s"><span data-roll>Proyectos</span></a></li>
+          <li class="reveal-clip"><a class="reveal-inner" href="Sobre%20mi.dc.html" style="--d:0.18s"><span data-roll>Sobre mí</span></a></li>
+      </ul>
+      <ul data-reveal>
+          <li class="reveal-clip"><a class="reveal-inner" href="Contacto.dc.html" style="--d:0.24s"><span data-roll>Contacto</span></a></li>
+          <li class="reveal-clip"><a class="reveal-inner" href="/politica-de-privacidad/" style="--d:0.30s"><span data-roll>Política de privacidad</span></a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="footer__bottom">
+    <div class="footer__links">
+      <ul class="footer__social">
+        <li><a href="https://www.linkedin.com/in/TU-USUARIO/" target="_blank" rel="noopener"><span data-roll>LinkedIn</span></a></li>
+        <li><a href="https://www.behance.net/TU-USUARIO" target="_blank" rel="noopener"><span data-roll>Behance</span></a></li>
+        <li><a href="https://wa.me/51922137409" target="_blank" rel="noopener"><span data-roll>WhatsApp</span></a></li>
+      </ul>
+      <button class="to-top" type="button" data-to-top><span data-roll aria-hidden="true">↑</span><span data-roll>Volver arriba</span></button>
+    </div>
+    <div class="footer__legal">
+      <p>© 2026 Alex Pezo. Todos los derechos reservados.</p>
+      <a href="mailto:alexpezoxd@gmail.com"><span data-roll>alexpezoxd@gmail.com</span></a>
+    </div>
+  </div>
+  <div class="footer__giant reveal-clip" data-reveal aria-hidden="true"><span class="reveal-inner">Alex</span><span class="reveal-inner" style="--d:0.08s">Pezo</span></div>
+</footer>
+</x-dc>
+</body>
+</html>

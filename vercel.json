@@ -1,0 +1,18 @@
+{
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/", "destination": "/Portafolio.dc.html" },
+    { "source": "/proyectos", "destination": "/Proyectos.dc.html" },
+    { "source": "/sobre-mi", "destination": "/Sobre mi.dc.html" },
+    { "source": "/contacto", "destination": "/Contacto.dc.html" },
+    { "source": "/gracias", "destination": "/Gracias.dc.html" },
+    { "source": "/proyectos/ese-latam", "destination": "/Proyecto ESE LATAM.dc.html" }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}
