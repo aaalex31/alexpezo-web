@@ -868,7 +868,9 @@
     initExperience();
     initCountdown();
     initRolls();
-    initReveals();
+    // Con preloader, las entradas arrancan cuando el telón empieza a subir
+    if (document.documentElement.classList.contains('pl')) window.addEventListener('preloader:done', initReveals, { once: true });
+    else initReveals();
   }
 
   // Arranca cuando el markup del header y el hero existan
