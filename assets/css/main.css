@@ -1477,10 +1477,11 @@ button:focus-visible .roll__track { transform: translateY(-50%); }
    queda visible hasta que la siguiente está lista y luego se funden: nunca queda en blanco.
    Sin soporte (Firefox): cambio normal, que tampoco muestra blanco. */
 @view-transition { navigation: auto; }
-.site-header { view-transition-name: site-header; }
-::view-transition-group(site-header) { animation: none; }
-::view-transition-old(root),
-::view-transition-new(root) { animation-duration: 0.35s; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+/* La navbar se funde junto con la página (así el menú abierto no se queda congelado) */
+::view-transition-old(root) { animation: pt-out 0.6s cubic-bezier(0.33, 1, 0.68, 1) both; }
+::view-transition-new(root) { animation: pt-in 0.6s cubic-bezier(0.33, 1, 0.68, 1) both; }
+@keyframes pt-out { to { opacity: 0; filter: blur(8px); } }
+@keyframes pt-in { from { opacity: 0; filter: blur(8px); } }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }
