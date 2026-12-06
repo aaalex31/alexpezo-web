@@ -306,6 +306,9 @@
       if (el.classList.contains('is-in')) return;
       if (io) io.unobserve(el);
       el.classList.add('is-in');
+      // Grupos (p. ej. galería del caso): al entrar uno, entran todos juntos
+      var group = el.closest('[data-reveal-group]');
+      if (group) Array.prototype.forEach.call(group.querySelectorAll('[data-reveal]:not(.is-in)'), reveal);
       // Capas que se animan junto a este elemento (p. ej. la copia blanca del titular)
       if (el.id) Array.prototype.forEach.call(document.querySelectorAll('[data-reveal-follow="' + el.id + '"]'), function (f) { f.classList.add('is-in'); });
       if (el.hasAttribute('data-split')) {
@@ -489,7 +492,7 @@
       trigger.setAttribute('aria-expanded', 'false');
       trigger.setAttribute('aria-controls', listId);
       if (label) trigger.setAttribute('aria-labelledby', label.id);
-      trigger.innerHTML = '<span class="select__value">' + (placeholder ? placeholder.textContent : '') + '</span><img class="select__chevron" src="assets/img/chevron-down.svg" alt="" width="16" height="16">';
+      trigger.innerHTML = '<span class="select__value">' + (placeholder ? placeholder.textContent : '') + '</span><img class="select__chevron" src="' + (window.__ASSET_BASE || '') + 'assets/img/chevron-down.svg" alt="" width="16" height="16">';
       var list = document.createElement('ul');
       list.className = 'select__list';
       list.id = listId;

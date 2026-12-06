@@ -153,6 +153,66 @@ html.lenis, html.lenis body { height: auto; }
   .btn:hover .btn__icon img + img,
   .btn:focus-visible .btn__icon img + img { transform: none; }
 }
+/* Hover del botón: un mesh gradient gris oscuro, en movimiento, se descubre desde el centro
+   (clip-path) y aclara un poco el lado negro. Capa inyectada por JS (.btn__mesh), sin librerías. */
+.btn, .btn-sm { position: relative; isolation: isolate; }
+.btn__label, .btn__icon { position: relative; z-index: 1; }
+.btn__mesh {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--c-dark);
+  /* Excepción a la regla de "sin fades", pedida para este hover: aparece suave */
+  opacity: 0;
+  /* Entra rápido y con curva que arranca de golpe; al salir se va más suave */
+  transition: opacity 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+  pointer-events: none;
+}
+.btn__mesh::before {
+  content: "";
+  position: absolute;
+  left: -50%;
+  top: -150%;
+  width: 200%;
+  height: 400%;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(97, 97, 97, 0.75), transparent 28%),
+    radial-gradient(circle at 70% 60%, rgba(140, 140, 140, 0.35), transparent 24%),
+    radial-gradient(circle at 60% 30%, var(--c-dark-card), transparent 34%),
+    radial-gradient(circle at 35% 70%, rgba(97, 97, 97, 0.45), transparent 26%);
+  animation: btn-mesh 7s linear infinite;
+  animation-play-state: paused;
+}
+/* Botones sin cajita (navbar): mesh más notorio, porque no tienen la flecha que dé el hover */
+.btn-sm .btn__mesh { background: var(--c-dark-card); }
+.btn-sm .btn__mesh::before {
+  background:
+    radial-gradient(circle at 30% 40%, rgba(140, 140, 140, 0.6), transparent 28%),
+    radial-gradient(circle at 70% 60%, rgba(166, 166, 166, 0.35), transparent 24%),
+    radial-gradient(circle at 60% 30%, rgba(97, 97, 97, 0.7), transparent 34%),
+    radial-gradient(circle at 35% 70%, rgba(140, 140, 140, 0.4), transparent 26%);
+}
+@keyframes btn-mesh {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.15); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+@media (hover: hover) {
+  .btn:hover .btn__mesh,
+  .btn:focus-visible .btn__mesh,
+  .btn-sm:hover .btn__mesh,
+  .btn-sm:focus-visible .btn__mesh { opacity: 1; transition-duration: 0.25s; }
+  .btn:hover .btn__mesh::before,
+  .btn:focus-visible .btn__mesh::before,
+  .btn-sm:hover .btn__mesh::before,
+  .btn-sm:focus-visible .btn__mesh::before { animation-play-state: running; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn__mesh { transition: none; }
+  .btn__mesh::before { animation: none; }
+}
 .btn--block { display: flex; justify-content: center; width: 100%; }
 .btn--block .btn__label { margin-left: var(--space-2); }
 
@@ -255,14 +315,26 @@ html.lenis, html.lenis body { height: auto; }
   border-top: 1px solid var(--c-line);
   padding: var(--space-2) var(--space-6) var(--space-5);
 }
+/* El li llega a los bordes del panel para que el hover sea de ancho completo.
+   La línea divisoria se dibuja aparte con el mismo inset de antes (12 px). */
 .nav__list li {
+  position: relative;
   overflow: hidden;
-  margin-inline: calc(var(--space-3) * -1);
-  border-bottom: 1px solid var(--c-line);
+  margin-inline: calc(var(--space-6) * -1);
+}
+.nav__list li::after {
+  content: "";
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: 0;
+  height: 1px;
+  background: var(--c-line);
+  pointer-events: none;
 }
 .nav__list a {
   display: block;
-  padding: var(--space-4) var(--space-3);
+  padding: var(--space-4) var(--space-6);
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
   background-color: transparent;
@@ -271,7 +343,12 @@ html.lenis, html.lenis body { height: auto; }
 }
 /* Hover: el fondo se oscurece suave, igual que el botón hamburguesa */
 @media (hover: hover) {
-  .nav__list a:hover { background-color: var(--c-surface); }
+  .nav__list a:hover { background-color: var(--c-line); }
+  .social a:hover { background-color: var(--c-ink); color: var(--c-bg); }
+  .social a:hover img { filter: invert(1); }
+  /* Proyectos (home): la activa se aclara y las demás se oscurecen, muy ligero */
+  .projects__grid:has(.project-card:hover) .project-card:not(:hover) .project-card__media img { filter: brightness(0.82); }
+  .projects__grid .project-card:hover .project-card__media img { filter: brightness(1.08); }
 }
 .nav__list a:focus-visible { outline-offset: -2px; }
 .nav__list a[aria-current] { color: var(--c-accent); }
@@ -288,6 +365,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 .social { display: flex; gap: var(--space-2); }
 .social a {
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
   display: grid;
   place-items: center;
   width: 32px;
@@ -297,6 +375,7 @@ html.lenis, html.lenis body { height: auto; }
   font-size: var(--fs-small);
   font-weight: 700;
 }
+.social a img { transition: filter var(--dur-fast) var(--ease); }
 .nav__copy { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--c-muted); }
 
 /* Fondo del menú abierto: el oscurecimiento y el blur crecen de forma gradual
@@ -1157,13 +1236,11 @@ button:focus-visible .roll__track { transform: translateY(-50%); }
 .projects--light .projects__intro { order: 1; margin-top: 0; color: var(--c-text-2); }
 .projects--light .projects__titles { order: 2; margin-top: var(--space-8); }
 .more-grid { display: grid; gap: var(--space-3); margin-top: var(--space-8); }
-.more-grid .project-card { --card-h: 240px; background: var(--c-img); color: var(--c-ink); }
-.more-grid .project-card:hover { color: var(--c-ink); }
+.more-grid .project-card { --card-h: 240px; }
 /* Más proyectos: la imagen define el alto (16:9) y la tarjeta se adapta */
 .more-grid .project-card { height: auto; }
-.more-grid .project-card__media { flex: none; aspect-ratio: 16 / 9; background: var(--c-img); }
+.more-grid .project-card__media { flex: none; aspect-ratio: 16 / 9; }
 .more-grid .project-card__media img { inset: 0; width: 100%; height: 100%; margin: 0; }
-.more-grid .project-card__cat { color: var(--c-text-2); }
 
 /* =========================================================
    INTERNA: SOBRE MÍ
@@ -1396,6 +1473,18 @@ button:focus-visible .roll__track { transform: translateY(-50%); }
 .js .status__icon[data-reveal] img { transform: scale(0.2) rotate(-12deg); transition: transform var(--dur-slow) var(--ease); }
 .js .status__icon.is-in img { transform: none; }
 
+/* Transición entre páginas: fundido cruzado nativo del navegador. La página actual se
+   queda visible hasta que la siguiente está lista y luego se funden: nunca queda en blanco.
+   Sin soporte (Firefox): cambio normal, que tampoco muestra blanco. */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { animation: none; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.35s; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
 /* =========================================================
    LAPTOP (1024–1679) → diseño 1440 · DESKTOP (1680+) → 1920
    Una sola fórmula lineal cubre ambos: vale el valor Laptop en
@@ -1608,6 +1697,22 @@ button:focus-visible .roll__track { transform: translateY(-50%); }
     transition: flex-grow var(--dur) var(--ease), clip-path var(--dur-slow) var(--ease) var(--d, 0s);
   }
   .projects__row .project-card:focus-visible { flex-grow: 1.8; }
+  /* Imagen completa: en reposo cada portada mide exactamente 16:9 (1/3 de la fila).
+     La grilla toma su alto del contenido; al hover solo cambia el ancho. */
+  .projects__grid { height: auto; container-type: inline-size; }
+  .projects__grid .projects__row { flex: none; min-height: 0; }
+  .projects__row .project-card__media {
+    --mh: calc((100cqw - 8px) / 3 * 9 / 16);
+    flex: none;
+    height: var(--mh);
+    transition: height var(--dur) var(--ease);
+  }
+  /* Hover: la fila activa gana alto (x1.3) y la otra lo cede (x0.7): el alto total no cambia */
+  .projects__grid:has(.projects__row:nth-child(1) .project-card:is(:hover, :focus-visible)) .projects__row:nth-child(1) .project-card__media,
+  .projects__grid:has(.projects__row:nth-child(2) .project-card:is(:hover, :focus-visible)) .projects__row:nth-child(2) .project-card__media { height: calc(var(--mh) * 1.3); }
+  .projects__grid:has(.projects__row:nth-child(1) .project-card:is(:hover, :focus-visible)) .projects__row:nth-child(2) .project-card__media,
+  .projects__grid:has(.projects__row:nth-child(2) .project-card:is(:hover, :focus-visible)) .projects__row:nth-child(1) .project-card__media { height: calc(var(--mh) * 0.7); }
+  .projects__row .project-card__media img { inset: 0; width: 100%; height: 100%; margin: 0; }
   .project-card__meta { padding: 0 var(--space-5) var(--space-4); }
 }
 @media (min-width: 1024px) and (hover: hover) {
@@ -1932,6 +2037,11 @@ button:focus-visible .roll__track { transform: translateY(-50%); }
 .js [data-reveal="image"][data-reveal-from="half"] { clip-path: inset(50% 0 0 0); }
 .js [data-reveal="image"].is-in { clip-path: inset(0 0 0 0); }
 .js [data-reveal="image"].is-in img { transform: none; }
+/* Proyectos (home): el brillo del hover cambia suave (se suma a la transición del reveal) */
+.js .projects__grid [data-reveal="image"] img,
+.projects__grid .project-card__media img {
+  transition: transform var(--dur-slow) var(--ease) var(--d, 0s), filter 0.6s var(--ease);
+}
 
 /* Servicios: entrada más ágil (solo esta sección) */
 .service { --dur-slow: 0.55s; --dur: 0.4s; }
