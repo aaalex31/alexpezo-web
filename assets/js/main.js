@@ -374,6 +374,7 @@
     }
     function schedule() { if (!raf) { raf = true; nextFrame(sync); } }
     Scroll.onResize(sync);
+    Scroll.subscribe(schedule); // la imagen de Quién soy se mueve con el parallax: el recorte la sigue
     window.addEventListener('load', schedule);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
     if ('ResizeObserver' in window) {

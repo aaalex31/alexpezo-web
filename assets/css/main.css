@@ -421,9 +421,9 @@ html.lenis, html.lenis body { height: auto; }
   order: -1;
   flex: 1 1 0;
   min-height: 0;
-  max-height: 101.6cqi; /* 92 % del diseño mobile (262×395) */
+  max-height: 106cqi; /* 92 % del diseño mobile (262×395) */
   align-self: flex-end;
-  width: 67.3%;
+  width: 70%;
   overflow: hidden;
   border-radius: var(--r-4);
   background: var(--c-surface);
@@ -435,11 +435,12 @@ html.lenis, html.lenis body { height: auto; }
 }
 .hero__heading {
   position: relative;
-  /* Mobile: el titular sube y choca ligeramente con la foto */
-  margin-top: calc(-1 * clamp(var(--space-4), 3.3svh, var(--space-7)) - min(14.86cqi, 7.5svh) * 0.32);
+  margin-top: 0; /* sin choque con la foto */
 }
+/* Variante anterior: el titular choca ligeramente con la foto (html.hero-overlap) */
+.hero-overlap .hero__heading { margin-top: calc(-1 * clamp(var(--space-4), 3.3svh, var(--space-7)) - min(14.86cqi, 7.5svh) * 0.32); }
 .hero__title {
-  font-size: min(14.86cqi, 7.5svh);
+  font-size: min(14.1cqi, 7.1svh);
   font-weight: 600;
   line-height: 0.94;
   letter-spacing: -0.02em;
@@ -785,7 +786,8 @@ html.lenis, html.lenis body { height: auto; }
   width: 100%;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: var(--r-4);
+  /* mismas esquinas que el botón CTA */
+  border-radius: var(--r-8) var(--r-2) var(--r-8) 0;
   background: var(--c-img);
 }
 .about__photo img { width: 100%; height: 100%; object-fit: cover; }
@@ -1281,13 +1283,13 @@ button:focus-visible .roll__track { transform: translateY(-50%); }
   color: var(--c-bg);
 }
 .about-hero__media { position: absolute; inset: 0; margin: 0; background: var(--c-muted); }
-.about-hero__media img { width: 100%; height: 100%; object-fit: cover; }
+.about-hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 /* Degradado para que el texto se lea sobre la foto */
 .about-hero__media::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(41, 41, 41, 0) 36%, var(--c-dark-card) 100%);
+  background: linear-gradient(to bottom, rgba(5, 5, 8, 0) 45%, rgba(5, 5, 8, 0.55) 100%);
 }
 .about-hero__content { position: relative; z-index: 1; max-width: calc(700px + var(--vw, 0px) * 0.5); }
 .about-hero__title {
@@ -1306,9 +1308,14 @@ button:focus-visible .roll__track { transform: translateY(-50%); }
   position: relative;
   padding: var(--space-18) var(--m) var(--space-30);
 }
-.quien__content { position: relative; z-index: 1; }
+/* Sin z-index: el titular y las imágenes comparten contexto de apilamiento para que el
+   mix-blend-mode del titular se mezcle con ellas. El contenido va después en el DOM, así que queda encima. */
+.quien__content { position: relative; }
+/* El contenedor lleva la posición del titular; la copia blanca va encima, recortada a la imagen derecha */
+.quien__heading { position: relative; margin-top: var(--space-8); }
+.quien__title--white { position: absolute; inset: 0; color: #fff !important; mix-blend-mode: normal !important; pointer-events: none; user-select: none; }
 .quien__title {
-  margin-top: var(--space-8);
+  margin-top: 0;
   font-size: var(--fs-h2);
   font-weight: 600;
   line-height: 1;
@@ -1331,8 +1338,13 @@ button:focus-visible .roll__track { transform: translateY(-50%); }
 .quien__img--r figure { aspect-ratio: 11 / 12; }
 .quien__img--l { top: 90px; left: var(--m); }
 .quien__img--r { top: 238px; right: var(--m); }
-.quien__img figure { width: 100%; margin: 0; overflow: hidden; background: var(--c-img); }
-.quien__img img { width: 100%; height: 100%; object-fit: cover; }
+.quien__img figure { position: relative; width: 100%; margin: 0; overflow: hidden; background: var(--c-img); }
+.quien__img img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.quien__img figure::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.quien__img--l figure::after { background: linear-gradient(to bottom, rgba(5,5,8,.38) 0%, rgba(5,5,8,.3) 45%, rgba(5,5,8,.08) 75%, rgba(5,5,8,0) 100%); }
+.quien__img--r figure::after { background: linear-gradient(to right, rgba(5,5,8,.58) 0%, rgba(5,5,8,.43) 35%, rgba(5,5,8,.2) 70%, rgba(5,5,8,.06) 100%); }
+/* Blanco + difference: se ve Tinta sobre el fondo blanco y claro sobre las imágenes oscuras */
+.quien__title { color: var(--c-bg); mix-blend-mode: difference; }
 
 /* =========================================================
    EXPERIENCIA (Sobre mí): sticky 100vh + paneles que se abren con el scroll
@@ -1576,25 +1588,30 @@ button:focus-visible .roll__track { transform: translateY(-50%); }
   /* Medidas horizontales interpoladas 1440→1920; las verticales se
      limitan con vh para que todo quepa en pantallas bajas */
   .hero {
-    --photo-w: min(calc((361px + var(--vw) * 0.08125) * 0.92), 37vh);
+    --photo-w: min(calc((361px + var(--vw) * 0.08125) * 0.99), 40vh);
     --photo-r: calc(28px + var(--vw) * 0.025);
     --pt: min(calc(208.6px - var(--vw) * 0.05), 23.2vh);
-    --fs: min(calc(173.5px + var(--vw) * 0.103), 20vh);
-    --overlap: 0.22;          /* cuánto se mete la foto en "FUNCIONAN" (en em del titular) */
+    --fs: min(calc(164px + var(--vw) * 0.0975), 19vh);
+    --overlap: 0.22;          /* variante "choca": cuánto se mete la foto en "FUNCIONAN" */
+    --pb: min(calc(var(--space-18) + var(--vw) * 0.05), 9.7vh);
     gap: var(--space-8);
-    padding: var(--pt) var(--m) min(calc(var(--space-18) + var(--vw) * 0.05), 9.7vh);
+    padding: var(--pt) var(--m) var(--pb);
   }
   .hero__heading { margin-top: 0; }
   .hero__media {
     position: absolute;
     z-index: 1;
     right: var(--photo-r);
-    /* La parte superior de la foto toca la segunda línea del titular */
-    top: calc(var(--pt) + var(--fs) * (1.88 - var(--overlap)));
-    width: var(--photo-w);
+    /* Sin choque: la foto se ancla abajo y su tamaño se limita al espacio libre
+       bajo "FUNCIONAN" (con un respiro de 32 px) */
+    top: auto;
+    /* Ajuste óptico: la foto (clara) se percibe más alta que el botón (negro); baja 4 px */
+    bottom: calc(var(--pb) - 4px);
+    width: min(var(--photo-w), calc(100svh - var(--pt) - var(--fs) * 1.88 - var(--space-8) - var(--pb)));
     max-height: none;
     aspect-ratio: 1;
   }
+  .hero-overlap .hero__media { top: calc(var(--pt) + var(--fs) * (1.88 - var(--overlap))); bottom: auto; width: var(--photo-w); }
   .hero__title { font-size: var(--fs); }
   .hero__title .line + .line { padding-left: calc(1.303em + var(--vw) * 0.0446); }
 
@@ -1860,7 +1877,7 @@ button:focus-visible .roll__track { transform: translateY(-50%); }
   .about-hero__card { padding-bottom: calc(var(--m) + var(--space-6)); }
   .quien { --parallax-quien: 120px; padding: var(--space-36) var(--m) calc(var(--space-36) + var(--space-30)); }
   .quien__content { padding-left: calc(457px + var(--vw) * 0.331); }
-  .quien__title { margin-top: var(--space-12); margin-left: calc((457px + var(--vw) * 0.331) * -1); }
+  .quien__heading { margin-top: var(--space-12); margin-left: calc((457px + var(--vw) * 0.331) * -1); }
   .quien__line:nth-child(1) { padding-left: 20.4%; }
   .quien__line:nth-child(2) { padding-left: 8.9%; }
   .quien__line:nth-child(3) { padding-left: 14.8%; }
@@ -1975,6 +1992,8 @@ button:focus-visible .roll__track { transform: translateY(-50%); }
 }
 
 @media (min-width: 1680px) {
+  /* Desktop: la foto se achica de forma continua desde 1680 (~387 px) hasta ~300 px a 1920 */
+  .hero { --photo-w: min(calc(473px - var(--vw) * 0.36), 40vh); }
   .site-header { top: 24px; }
   .hero { --fs: min(calc(173.5px + var(--vw) * 0.103), 22.5vh); }
 }
@@ -2102,4 +2121,6 @@ button:focus-visible .roll__track { transform: translateY(-50%); }
 @media (max-width: 1023px) {
   .projects__grid .project-card { height: auto; }
   .projects__grid .project-card__media { flex: none; aspect-ratio: 16 / 9; }
+  /* la imagen llena la portada (el margen negativo en % se calcula sobre el ancho y la descuadraba) */
+  .projects__grid .project-card__media img { inset: 0; width: 100%; height: 100%; margin: 0; }
 }

@@ -5,7 +5,13 @@
   var d = document, root = d.documentElement;
   try {
     var force = localStorage.getItem('ap-pl-force') === '1'; // tweak "Ver pantalla de carga"
-    if (d.prerendering || (!force && sessionStorage.getItem('pl-seen'))) return;
+    // Navegación interna (link desde otra página de la web): nunca preloader, ahí va el fade.
+    // Solo una recarga de la página cuenta como "llegar" de nuevo.
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var reload = nav && nav.type === 'reload';
+    var internal = false;
+    try { internal = !!d.referrer && new URL(d.referrer).origin === location.origin; } catch (e) {}
+    if (d.prerendering || (internal && !reload) || (!force && sessionStorage.getItem('pl-seen'))) return;
   } catch (e) { return; }
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
