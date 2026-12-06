@@ -4,10 +4,15 @@
   "rewrites": [
     { "source": "/", "destination": "/Portafolio.dc.html" },
     { "source": "/proyectos", "destination": "/Proyectos.dc.html" },
+    { "source": "/proyectos/ese-latam", "destination": "/Proyecto ESE LATAM.dc.html" },
+    { "source": "/proyectos/copam", "destination": "/Proyecto COPAM.dc.html" },
+    { "source": "/proyectos/intense-peru", "destination": "/Proyecto Intense Peru.dc.html" },
+    { "source": "/proyectos/lumenti", "destination": "/Proyecto Lumenti.dc.html" },
+    { "source": "/proyectos/minera-santander", "destination": "/Proyecto Minera Santander.dc.html" },
+    { "source": "/proyectos/templo-solar", "destination": "/Proyecto Templo Solar.dc.html" },
     { "source": "/sobre-mi", "destination": "/Sobre mi.dc.html" },
     { "source": "/contacto", "destination": "/Contacto.dc.html" },
-    { "source": "/gracias", "destination": "/Gracias.dc.html" },
-    { "source": "/proyectos/ese-latam", "destination": "/Proyecto ESE LATAM.dc.html" }
+    { "source": "/gracias", "destination": "/Gracias.dc.html" }
   ],
   "headers": [
     {

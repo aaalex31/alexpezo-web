@@ -606,9 +606,38 @@
         btn.setAttribute('aria-busy', 'true');
         btn.disabled = true;
         var lbl = btn.querySelector('.btn__label');
-        if (lbl) lbl.textContent = 'Enviando…';
+        if (lbl) { if (!btn.hasAttribute('data-label')) btn.setAttribute('data-label', lbl.textContent); lbl.textContent = 'Enviando…'; }
       }
-      setTimeout(function () { window.location.href = form.getAttribute('data-success') || '/gracias/'; }, 1400);
+      // Envío real sin servidor propio: FormSubmit reenvía el mensaje al correo (gratis, sin librerías).
+      // La primera vez llega un correo de activación a alexpezoxd@gmail.com que hay que confirmar.
+      var status = form.querySelector('.form__status');
+      if (!status) {
+        status = document.createElement('p');
+        status.className = 'form__status';
+        status.setAttribute('role', 'alert');
+        form.appendChild(status);
+      }
+      status.textContent = '';
+      var data = {};
+      new FormData(form).forEach(function (v, k) { if (k !== 'website') data[k] = v; });
+      data._subject = 'Nuevo mensaje desde el portafolio' + (data.nombre ? ' · ' + data.nombre : '');
+      data._template = 'table';
+      data._captcha = 'false';
+      if (data.correo || data.email) data._replyto = data.correo || data.email;
+      var endpoint = form.getAttribute('data-endpoint') || 'https://formsubmit.co/ajax/alexpezoxd@gmail.com';
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().then(function (res) { if (!r.ok || String(res.success) !== 'true') throw new Error(res.message || 'error'); }); })
+        .then(function () { window.location.href = form.getAttribute('data-success') || '/gracias/'; })
+        .catch(function () {
+          if (btn) {
+            btn.classList.remove('is-loading');
+            btn.removeAttribute('aria-busy');
+            btn.disabled = false;
+            var l = btn.querySelector('.btn__label');
+            if (l) l.textContent = btn.getAttribute('data-label') || 'Enviar mensaje';
+          }
+          status.textContent = 'No se pudo enviar. Inténtalo de nuevo o escríbeme a alexpezoxd@gmail.com.';
+        });
     }, true);
     // sin validación nativa del navegador (los mensajes son los del diseño)
     Array.prototype.forEach.call(document.querySelectorAll('form[data-validate]'), function (f) { f.setAttribute('novalidate', ''); });

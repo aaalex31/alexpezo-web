@@ -1162,7 +1162,7 @@ button:focus-visible .roll__track { transform: translateY(-50%); }
 /* Más proyectos: la imagen define el alto (16:9) y la tarjeta se adapta */
 .more-grid .project-card { height: auto; }
 .more-grid .project-card__media { flex: none; aspect-ratio: 16 / 9; background: var(--c-img); }
-.more-grid .project-card__media img { width: 100%; height: 100%; }
+.more-grid .project-card__media img { inset: 0; width: 100%; height: 100%; margin: 0; }
 .more-grid .project-card__cat { color: var(--c-text-2); }
 
 /* =========================================================
@@ -1323,6 +1323,8 @@ button:focus-visible .roll__track { transform: translateY(-50%); }
 /* =========================================================
    PÁGINAS DE ESTADO: 404 y Gracias (contenido centrado en 100vh)
    ========================================================= */
+.form__status { margin-top: var(--space-3); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--c-red); }
+.form__status:empty { display: none; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .status {
   display: flex;
