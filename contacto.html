@@ -37,7 +37,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=121">
 <script>document.documentElement.classList.add('js');</script>
 <script src="/assets/js/vendor/lenis.min.js" defer></script>
-<script src="/assets/js/main.js?v=121" defer></script>
+<script src="/assets/js/main.js?v=122" defer></script>
 </helmet>
 <header class="site-header">
   <nav class="nav" data-nav aria-label="Principal">
@@ -111,8 +111,8 @@
               <p class="field__error" id="cf-nombre-error">Este campo es obligatorio</p>
             </div>
             <div class="field">
-              <label class="field__label" for="cf-empresa">Empresa</label>
-              <input class="control field__control" id="cf-empresa" name="empresa" type="text" autocomplete="organization" placeholder="Nombre de tu empresa">
+              <label class="field__label" for="cf-empresa">Empresa o negocio (opcional)</label>
+              <input class="control field__control" id="cf-empresa" name="empresa" type="text" autocomplete="organization" placeholder="Nombre de tu negocio">
             </div>
           </div>
           <div class="field">
@@ -120,17 +120,23 @@
             <input class="control field__control" id="cf-correo" name="correo" type="email" autocomplete="email" inputMode="email" placeholder="tu@empresa.com" required data-error="cf-correo-error">
             <p class="field__error" id="cf-correo-error">Este campo es obligatorio</p>
           </div>
-          <div class="field">
-            <label class="field__label" for="cf-servicio">¿Qué necesitas?</label>
-            <div data-select>
-              <select class="control field__control" id="cf-servicio" name="servicio">
-                <option value="">Selecciona un servicio</option>
-                <option value="web-corporativa">Web corporativa</option>
-                <option value="landing-page">Landing page</option>
-                <option value="diseno-ux-ui">Diseño UX/UI</option>
-                <option value="auditoria-ux">Auditoría UX</option>
-                <option value="asesoria">Aún no lo sé, quiero asesoría</option>
-              </select>
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="cf-servicio">¿Qué necesitas?</label>
+              <div data-select>
+                <select class="control field__control" id="cf-servicio" name="servicio">
+                  <option value="">Selecciona un servicio</option>
+                  <option value="web-corporativa">Web corporativa</option>
+                  <option value="landing-page">Landing page</option>
+                  <option value="diseno-ux-ui">Diseño UX/UI</option>
+                  <option value="auditoria-ux">Auditoría UX</option>
+                  <option value="asesoria">Aún no lo sé, quiero asesoría</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="cf-whatsapp">WhatsApp (opcional)</label>
+              <input class="control field__control" id="cf-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputMode="tel" placeholder="999 999 999">
             </div>
           </div>
           <div class="field">
