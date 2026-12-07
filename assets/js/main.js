@@ -622,13 +622,15 @@
         form.appendChild(status);
       }
       status.textContent = '';
-      var data = {};
-      new FormData(form).forEach(function (v, k) { if (k !== 'website') data[k] = v; });
-      data._subject = 'Nuevo mensaje desde el portafolio' + (data.nombre ? ' · ' + data.nombre : '');
-      data._template = 'table';
-      data._captcha = 'false';
-      if (data.correo || data.email) data._replyto = data.correo || data.email;
-      var endpoint = form.getAttribute('data-endpoint') || 'https://formsubmit.co/ajax/hola@alexpezo.com';
+      // Envío con Web3Forms (gratis, sin servidor propio). La clave de acceso no es secreta.
+      var data = { access_key: '7d255e23-ea7f-4467-9666-40989eb1ad58' };
+      var honey = '';
+      new FormData(form).forEach(function (v, k) { if (k === 'website') { honey = v; } else { data[k] = v; } });
+      data.botcheck = honey; // anti-spam: si un bot llena el campo oculto, Web3Forms lo descarta
+      data.subject = 'Nuevo mensaje desde el portafolio' + (data.nombre ? ' · ' + data.nombre : '');
+      data.from_name = 'alexpezo.com';
+      if (data.correo || data.email) data.replyto = data.correo || data.email;
+      var endpoint = form.getAttribute('data-endpoint') || 'https://api.web3forms.com/submit';
       fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().then(function (res) { if (!r.ok || String(res.success) !== 'true') throw new Error(res.message || 'error'); }); })
         .then(function () { window.location.href = form.getAttribute('data-success') || '/gracias/'; })
