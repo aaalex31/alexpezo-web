@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /gracias
 
-Sitemap: https://[MI-DOMINIO]/sitemap.xml
+Sitemap: https://alexpezo.com/sitemap.xml

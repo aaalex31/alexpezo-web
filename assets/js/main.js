@@ -613,7 +613,7 @@
         if (lbl) { if (!btn.hasAttribute('data-label')) btn.setAttribute('data-label', lbl.textContent); lbl.textContent = 'Enviando…'; }
       }
       // Envío real sin servidor propio: FormSubmit reenvía el mensaje al correo (gratis, sin librerías).
-      // La primera vez llega un correo de activación a alexpezoxd@gmail.com que hay que confirmar.
+      // La primera vez llega un correo de activación a hola@alexpezo.com que hay que confirmar.
       var status = form.querySelector('.form__status');
       if (!status) {
         status = document.createElement('p');
@@ -628,7 +628,7 @@
       data._template = 'table';
       data._captcha = 'false';
       if (data.correo || data.email) data._replyto = data.correo || data.email;
-      var endpoint = form.getAttribute('data-endpoint') || 'https://formsubmit.co/ajax/alexpezoxd@gmail.com';
+      var endpoint = form.getAttribute('data-endpoint') || 'https://formsubmit.co/ajax/hola@alexpezo.com';
       fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().then(function (res) { if (!r.ok || String(res.success) !== 'true') throw new Error(res.message || 'error'); }); })
         .then(function () { window.location.href = form.getAttribute('data-success') || '/gracias/'; })
@@ -640,7 +640,7 @@
             var l = btn.querySelector('.btn__label');
             if (l) l.textContent = btn.getAttribute('data-label') || 'Enviar mensaje';
           }
-          status.textContent = 'No se pudo enviar. Inténtalo de nuevo o escríbeme a alexpezoxd@gmail.com.';
+          status.textContent = 'No se pudo enviar. Inténtalo de nuevo o escríbeme a hola@alexpezo.com.';
         });
     }, true);
     // sin validación nativa del navegador (los mensajes son los del diseño)
