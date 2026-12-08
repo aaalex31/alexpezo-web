@@ -80,11 +80,12 @@
     });
   }
 
+  var MOBILE = window.matchMedia('(max-width: 767px)').matches;
   var shown = 0, start = performance.now();
   function frame(now) {
     if (!loaded) scanImages();
     var elapsed = now - start;
-    var MIN = 2000, MAX = 7000;                            // duración mínima y tope de espera
+    var MIN = MOBILE ? 1000 : 2000, MAX = MOBILE ? 3000 : 7000; // duración mínima y tope (más corto en celular)
     var target = Math.min(done / total, loaded ? 1 : 0.9, elapsed / MIN);
     if (elapsed > MAX) target = 1;
     shown += (target - shown) * (target === 1 ? 0.14 : 0.08);
