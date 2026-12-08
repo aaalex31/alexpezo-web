@@ -1909,3 +1909,12 @@
     throw err;
   });
 })();
+
+// Vercel Web Analytics (sin cookies)
+(function () {
+  if (document.querySelector('script[src="/_vercel/insights/script.js"]')) return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = '/_vercel/insights/script.js';
+  document.head.appendChild(s);
+})();
