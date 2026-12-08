@@ -1910,7 +1910,7 @@
   });
 })();
 
-// Vercel Web Analytics (sin cookies)
+// Vercel Web Analytics (sin cookies, plan Hobby)
 (function () {
   if (document.querySelector('script[src="/_vercel/insights/script.js"]')) return;
   var s = document.createElement('script');
