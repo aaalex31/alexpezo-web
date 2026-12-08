@@ -1714,24 +1714,16 @@ button:focus-visible .roll__track { transform: translateY(-50%); }
   .projects__row:nth-child(2) { flex-grow: 320; min-height: calc(var(--r2) * 0.6); }
   .projects__row:nth-child(1) .project-card { --card-img-h: calc(var(--r1) * 1.3); }
   .projects__row:nth-child(2) .project-card { --card-img-h: calc(var(--r2) * 1.3); }
-  /* Activa en fila 1 → fila 1 = 130 %, fila 2 = 73 % */
-  .projects__grid:has(.projects__row:nth-child(1) .project-card:focus-visible) .projects__row:nth-child(1) { flex-grow: 374.4; }
-  .projects__grid:has(.projects__row:nth-child(1) .project-card:focus-visible) .projects__row:nth-child(2) { flex-grow: 233.6; }
-  /* Activa en fila 2 → fila 2 = 130 %, fila 1 = 67 % */
-  .projects__grid:has(.projects__row:nth-child(2) .project-card:focus-visible) .projects__row:nth-child(1) { flex-grow: 192; }
-  .projects__grid:has(.projects__row:nth-child(2) .project-card:focus-visible) .projects__row:nth-child(2) { flex-grow: 416; }
 
-  /* Hover: la tarjeta activa crece y empuja a las otras de su fila */
+  /* Tarjetas de igual ancho; el hover solo cambia el brillo (sin cambiar tamaños: evita saltos al hacer scroll) */
   .js .projects__row .project-card,
   .projects__row .project-card {
     flex: 1 1 0;
     height: auto;
     /* ancho máximo que puede alcanzar (1.8 / 3.8 de la fila): la imagen ya tiene ese
        ancho, así que al crecer se descubre más imagen en vez de estirarse */
-    --card-img-w: calc((100vw - 2 * var(--m) - 8px) * 1.8 / 3.8);
     transition: flex-grow var(--dur) var(--ease), clip-path var(--dur-slow) var(--ease) var(--d, 0s);
   }
-  .projects__row .project-card:focus-visible { flex-grow: 1.8; }
   /* Imagen completa: en reposo cada portada mide exactamente 16:9 (1/3 de la fila).
      La grilla toma su alto del contenido; al hover solo cambia el ancho. */
   .projects__grid { height: auto; container-type: inline-size; }
@@ -1742,20 +1734,8 @@ button:focus-visible .roll__track { transform: translateY(-50%); }
     height: var(--mh);
     transition: height var(--dur) var(--ease);
   }
-  /* Hover: la fila activa gana alto (x1.3) y la otra lo cede (x0.7): el alto total no cambia */
-  .projects__grid:has(.projects__row:nth-child(1) .project-card:is(:hover, :focus-visible)) .projects__row:nth-child(1) .project-card__media,
-  .projects__grid:has(.projects__row:nth-child(2) .project-card:is(:hover, :focus-visible)) .projects__row:nth-child(2) .project-card__media { height: calc(var(--mh) * 1.3); }
-  .projects__grid:has(.projects__row:nth-child(1) .project-card:is(:hover, :focus-visible)) .projects__row:nth-child(2) .project-card__media,
-  .projects__grid:has(.projects__row:nth-child(2) .project-card:is(:hover, :focus-visible)) .projects__row:nth-child(1) .project-card__media { height: calc(var(--mh) * 0.7); }
   .projects__row .project-card__media img { inset: 0; width: 100%; height: 100%; margin: 0; }
   .project-card__meta { padding: 0 var(--space-5) var(--space-4); }
-}
-@media (min-width: 1024px) and (hover: hover) {
-  .projects__row .project-card:hover { flex-grow: 1.8; }
-  .projects__grid:has(.projects__row:nth-child(1) .project-card:hover) .projects__row:nth-child(1) { flex-grow: 374.4; }
-  .projects__grid:has(.projects__row:nth-child(1) .project-card:hover) .projects__row:nth-child(2) { flex-grow: 233.6; }
-  .projects__grid:has(.projects__row:nth-child(2) .project-card:hover) .projects__row:nth-child(1) { flex-grow: 192; }
-  .projects__grid:has(.projects__row:nth-child(2) .project-card:hover) .projects__row:nth-child(2) { flex-grow: 416; }
 }
 
 @media (min-width: 1024px) {
