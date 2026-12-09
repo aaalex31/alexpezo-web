@@ -376,7 +376,7 @@ html.lenis, html.lenis body { height: auto; }
   font-weight: 700;
 }
 .social a img { transition: filter var(--dur-fast) var(--ease); }
-.nav__copy { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--c-muted); }
+.nav__copy { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--c-text-2); }
 
 /* Fondo del menú abierto: el oscurecimiento y el blur crecen de forma gradual
    (se anima el color de fondo y el filtro, no la opacidad) */
