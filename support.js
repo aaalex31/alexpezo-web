@@ -1931,15 +1931,20 @@
   }
   // Verde de WhatsApp más sobrio, con un mesh suave y grano (como el resto de la marca)
   var css = '.wa-fab{position:fixed;right:24px;bottom:24px;z-index:30;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;' +
-    'color:#fff;background-color:#1f9a57;background-image:radial-gradient(circle at 28% 22%,rgba(120,230,160,.55) 0,rgba(120,230,160,0) 55%),radial-gradient(circle at 80% 85%,rgba(10,90,60,.7) 0,rgba(10,90,60,0) 60%),radial-gradient(circle at 85% 20%,rgba(40,150,140,.45) 0,rgba(40,150,140,0) 50%);' +
+    'color:#fff;background-color:#1f9a57;background-image:radial-gradient(circle at 28% 22%,rgba(120,230,160,.26) 0,rgba(120,230,160,0) 55%),radial-gradient(circle at 80% 85%,rgba(10,90,60,.32) 0,rgba(10,90,60,0) 60%),radial-gradient(circle at 85% 20%,rgba(40,150,140,.2) 0,rgba(40,150,140,0) 50%);' +
     'box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .4s ease,transform .4s ease,box-shadow .2s ease}' +
     '.wa-fab::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%27120%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%271.1%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix type=%27saturate%27 values=%270%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E");background-size:120px;opacity:.38;mix-blend-mode:overlay;pointer-events:none}' +
+    '.wa-fab::before{content:"";position:absolute;left:-50%;top:-50%;width:200%;height:200%;z-index:-1;pointer-events:none;opacity:0;' +
+    'background:radial-gradient(circle at 35% 40%,rgba(150,240,185,.42),transparent 26%),radial-gradient(circle at 65% 62%,rgba(110,215,200,.28),transparent 24%),radial-gradient(circle at 60% 30%,rgba(190,250,210,.22),transparent 30%);' +
+    'transition:opacity .5s cubic-bezier(.33,1,.68,1);animation:wa-mesh 7s linear infinite;animation-play-state:paused}' +
+    '@keyframes wa-mesh{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}' +
     '.wa-fab.is-in{opacity:1;transform:none;pointer-events:auto}' +
-    '.wa-fab:hover{box-shadow:0 8px 28px rgba(0,0,0,.26)}' +
+    '.wa-fab,.wa-fab:hover,.wa-fab:focus-visible{color:#fff}' +
+    '@media (hover:hover){.wa-fab:hover{box-shadow:0 8px 28px rgba(0,0,0,.24)}.wa-fab:hover::before,.wa-fab:focus-visible::before{opacity:1;animation-play-state:running}}' +
     '.wa-fab:focus-visible{outline:2px solid #3e5c9e;outline-offset:3px}' +
     '.wa-fab svg{position:relative;width:28px;height:28px}' +
     '@media (max-width:767px){.wa-fab{right:16px;bottom:16px;width:52px;height:52px}.wa-fab svg{width:26px;height:26px}}' +
-    '@media (prefers-reduced-motion:reduce){.wa-fab{transition:none}}' +
+    '@media (prefers-reduced-motion:reduce){.wa-fab,.wa-fab::before{transition:none;animation:none}}' +
     '@media print{.wa-fab{display:none}}';
   function init() {
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
