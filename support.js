@@ -1919,6 +1919,25 @@
   document.head.appendChild(s);
 })();
 
+// Google Ads: etiqueta y conversión "Solicitar cotización" (clic en WhatsApp o formulario enviado)
+(function () {
+  if (window.__gads) return; window.__gads = true;
+  var ID = 'AW-17575072470', SEND_TO = 'AW-17575072470/IuNdCJ_f-cgdENalubxB';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+  document.head.appendChild(s);
+  window.gtag('js', new Date());
+  window.gtag('config', ID);
+  window.adsConversion = function () {
+    try { window.gtag('event', 'conversion', { send_to: SEND_TO }); } catch (e) {}
+  };
+  // El formulario redirige a /gracias al enviarse
+  if (location.pathname.replace(/\/+$/, '') === '/gracias') window.adsConversion();
+})();
+
 // Botón flotante de WhatsApp. El número se arma al hacer clic, así no queda escrito en el HTML.
 (function () {
   if (window.__waBtn) return; window.__waBtn = true;
@@ -1956,6 +1975,7 @@
       e.preventDefault();
       var url = 'https://wa.me/' + parts.join('') + '?text=' + encodeURIComponent(message());
       try { if (window.va) window.va('event', { name: 'WhatsApp' }); } catch (err) {}
+      if (window.adsConversion) window.adsConversion();
       window.open(url, '_blank', 'noopener');
     });
     document.body.appendChild(a);
