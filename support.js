@@ -1960,10 +1960,18 @@
     });
     document.body.appendChild(a);
     // Sube un poco cuando la última fila del footer está a la vista, para no tapar el correo
-    var legal = document.querySelector('.footer__legal');
-    if (legal && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) { a.classList.toggle('is-up', en[0].isIntersecting); }).observe(legal);
+    // (se busca el footer en cada scroll porque la página puede volver a dibujarlo)
+    var ticking = false;
+    function checkFooter() {
+      ticking = false;
+      var legal = document.querySelector('.footer__legal');
+      if (!legal) return;
+      var r = legal.getBoundingClientRect();
+      a.classList.toggle('is-up', r.top < window.innerHeight && r.bottom > 0);
     }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(checkFooter); } }, { passive: true });
+    window.addEventListener('resize', checkFooter);
+    checkFooter();
     function show() { setTimeout(function () { a.classList.add('is-in'); }, 400); }
     if (document.documentElement.classList.contains('pl')) window.addEventListener('preloader:done', show, { once: true });
     else show();
