@@ -1024,7 +1024,7 @@ button:focus-visible .roll__track { transform: translateY(-50%); }
 .footer__top { position: relative; z-index: 1; display: grid; gap: var(--space-10); }
 .footer__brand { font-size: var(--fs-label); font-weight: 600; line-height: var(--lh-label); text-transform: uppercase; }
 .footer__nav { display: grid; gap: 0; }
-.footer__nav ul { display: grid; gap: var(--space-3); }
+.footer__nav ul { display: grid; align-content: start; gap: var(--space-3); }
 .footer__nav ul + ul { margin-top: var(--space-3); }
 .footer__nav li { overflow: hidden; }
 .footer__nav a { display: inline-block; font-size: var(--fs-h3); font-weight: 600; line-height: var(--lh-h3); letter-spacing: var(--ls-text); }
@@ -1526,7 +1526,7 @@ button:focus-visible .roll__track { transform: translateY(-50%); }
     --m: calc(32px + var(--vw) * 0.0333);
     --layout-max: none;
     /* Escala tipográfica: valor Laptop en 1440 → Desktop en 1920 */
-    --fs-giant-xl: calc((100vw - 2 * var(--m)) / 5.37);  --lh-giant-xl: 1;
+    --fs-giant-xl: calc((100vw - 2 * var(--m)) / 5.55);  --lh-giant-xl: 1;
     --fs-giant: calc(187px + var(--vw) * 0.102);
     --fs-h2: calc(70px + var(--vw) * 0.03125);
     --fs-h2-sm: calc(46px + var(--vw) * 0.01875);

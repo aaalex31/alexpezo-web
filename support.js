@@ -1918,3 +1918,49 @@
   s.src = '/_vercel/insights/script.js';
   document.head.appendChild(s);
 })();
+
+// Botón flotante de WhatsApp. El número se arma al hacer clic, así no queda escrito en el HTML.
+(function () {
+  if (window.__waBtn) return; window.__waBtn = true;
+  var parts = ['51', '922', '137', '409'];
+  var projects = { 'copam': 'COPAM', 'ese-latam': 'ESE LATAM', 'intense-peru': 'Intense Peru', 'lumenti': 'Lumenti', 'minera-santander': 'Minera Santander', 'templo-solar': 'Templo Solar' };
+  function message() {
+    var m = location.pathname.match(/^\/proyectos\/([a-z-]+)/);
+    if (m && projects[m[1]]) return 'Hola Alex, vi el proyecto de ' + projects[m[1]] + ' y quiero algo similar para mi empresa.';
+    return 'Hola Alex, vi tu web y quiero cotizar una página web para mi empresa.';
+  }
+  // Verde de WhatsApp más sobrio, con un mesh suave y grano (como el resto de la marca)
+  var css = '.wa-fab{position:fixed;right:24px;bottom:24px;z-index:30;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;' +
+    'color:#fff;background-color:#1f9a57;background-image:radial-gradient(circle at 28% 22%,rgba(120,230,160,.26) 0,rgba(120,230,160,0) 55%),radial-gradient(circle at 80% 85%,rgba(10,90,60,.32) 0,rgba(10,90,60,0) 60%),radial-gradient(circle at 85% 20%,rgba(40,150,140,.2) 0,rgba(40,150,140,0) 50%);' +
+    'box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .4s ease,transform .4s ease,box-shadow .2s ease}' +
+    '.wa-fab::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%27120%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%271.1%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix type=%27saturate%27 values=%270%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E");background-size:120px;opacity:.38;mix-blend-mode:overlay;pointer-events:none}' +
+    '.wa-fab::before{content:"";position:absolute;left:-50%;top:-50%;width:200%;height:200%;z-index:-1;pointer-events:none;opacity:0;' +
+    'background:radial-gradient(circle at 35% 40%,rgba(150,240,185,.42),transparent 26%),radial-gradient(circle at 65% 62%,rgba(110,215,200,.28),transparent 24%),radial-gradient(circle at 60% 30%,rgba(190,250,210,.22),transparent 30%);' +
+    'transition:opacity .5s cubic-bezier(.33,1,.68,1);animation:wa-mesh 7s linear infinite;animation-play-state:paused}' +
+    '@keyframes wa-mesh{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}' +
+    '.wa-fab.is-in{opacity:1;transform:none;pointer-events:auto}' +
+    '.wa-fab,.wa-fab:hover,.wa-fab:focus-visible{color:#fff}' +
+    '@media (hover:hover){.wa-fab:hover{box-shadow:0 8px 28px rgba(0,0,0,.24)}.wa-fab:hover::before,.wa-fab:focus-visible::before{opacity:1;animation-play-state:running}}' +
+    '.wa-fab:focus-visible{outline:2px solid #3e5c9e;outline-offset:3px}' +
+    '.wa-fab svg{position:relative;width:28px;height:28px}' +
+    '@media (max-width:767px){.wa-fab{right:16px;bottom:16px;width:52px;height:52px}.wa-fab svg{width:26px;height:26px}}' +
+    '@media (prefers-reduced-motion:reduce){.wa-fab,.wa-fab::before{transition:none;animation:none}}' +
+    '@media print{.wa-fab{display:none}}';
+  function init() {
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    var a = document.createElement('a');
+    a.className = 'wa-fab'; a.href = '#'; a.setAttribute('aria-label', 'Escribir por WhatsApp'); a.setAttribute('title', 'Escríbeme por WhatsApp');
+    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var url = 'https://wa.me/' + parts.join('') + '?text=' + encodeURIComponent(message());
+      try { if (window.va) window.va('event', { name: 'WhatsApp' }); } catch (err) {}
+      window.open(url, '_blank', 'noopener');
+    });
+    document.body.appendChild(a);
+    function show() { setTimeout(function () { a.classList.add('is-in'); }, 400); }
+    if (document.documentElement.classList.contains('pl')) window.addEventListener('preloader:done', show, { once: true });
+    else show();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
