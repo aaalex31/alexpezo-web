@@ -1939,6 +1939,7 @@
     'transition:opacity .5s cubic-bezier(.33,1,.68,1);animation:wa-mesh 7s linear infinite;animation-play-state:paused}' +
     '@keyframes wa-mesh{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}' +
     '.wa-fab.is-in{opacity:1;transform:none;pointer-events:auto}' +
+    '.wa-fab.is-in.is-up{transform:translateY(-56px)}' +
     '.wa-fab,.wa-fab:hover,.wa-fab:focus-visible{color:#fff}' +
     '@media (hover:hover){.wa-fab:hover{box-shadow:0 8px 28px rgba(0,0,0,.24)}.wa-fab:hover::before,.wa-fab:focus-visible::before{opacity:1;animation-play-state:running}}' +
     '.wa-fab:focus-visible{outline:2px solid #3e5c9e;outline-offset:3px}' +
@@ -1958,6 +1959,11 @@
       window.open(url, '_blank', 'noopener');
     });
     document.body.appendChild(a);
+    // Sube un poco cuando la última fila del footer está a la vista, para no tapar el correo
+    var legal = document.querySelector('.footer__legal');
+    if (legal && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { a.classList.toggle('is-up', en[0].isIntersecting); }).observe(legal);
+    }
     function show() { setTimeout(function () { a.classList.add('is-in'); }, 400); }
     if (document.documentElement.classList.contains('pl')) window.addEventListener('preloader:done', show, { once: true });
     else show();
