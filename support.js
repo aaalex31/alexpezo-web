@@ -1942,10 +1942,7 @@
 (function () {
   if (window.__waBtn) return; window.__waBtn = true;
   var parts = ['51', '922', '137', '409'];
-  var projects = { 'copam': 'COPAM', 'ese-latam': 'ESE LATAM', 'intense-peru': 'Intense Peru', 'lumenti': 'Lumenti', 'minera-santander': 'Minera Santander', 'templo-solar': 'Templo Solar' };
   function message() {
-    var m = location.pathname.match(/^\/proyectos\/([a-z-]+)/);
-    if (m && projects[m[1]]) return 'Hola Alex, vi el proyecto de ' + projects[m[1]] + ' y quiero algo similar para mi empresa.';
     return 'Hola Alex, vi tu web y quiero cotizar una página web para mi empresa.';
   }
   // Verde de WhatsApp más sobrio, con un mesh suave y grano (como el resto de la marca)
