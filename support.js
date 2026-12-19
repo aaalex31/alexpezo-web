@@ -1919,9 +1919,13 @@
   document.head.appendChild(s);
 })();
 
+// Portafolio para empleadores (portafolio.alexpezo.com): sin Google Ads ni botón de WhatsApp
+window.__portfolio = /^portafolio\./.test(location.hostname) || /^\/portafolio(\/|$)/.test(location.pathname);
+
 // Google Ads: etiqueta y conversión "Solicitar cotización" (clic en WhatsApp o formulario enviado)
 (function () {
   if (window.__gads) return; window.__gads = true;
+  if (window.__portfolio) { window.adsConversion = function () {}; return; }
   var ID = 'AW-17575072470', SEND_TO = 'AW-17575072470/IuNdCJ_f-cgdENalubxB';
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -1941,6 +1945,7 @@
 // Botón flotante de WhatsApp. El número se arma al hacer clic, así no queda escrito en el HTML.
 (function () {
   if (window.__waBtn) return; window.__waBtn = true;
+  if (window.__portfolio) return;
   var parts = ['51', '922', '137', '409'];
   function message() {
     return 'Hola Alex, vi tu web y quiero cotizar una página web para mi empresa.';
