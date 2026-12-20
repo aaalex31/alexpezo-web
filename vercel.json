@@ -36,27 +36,5 @@
         }
       ]
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "portafolio.alexpezo.com"
-        }
-      ],
-      "destination": "/portafolio"
-    },
-    {
-      "source": "/((?!assets/|portafolio|support\\.js|favicon|apple-touch-icon|_vercel|robots\\.txt).+)",
-      "has": [
-        {
-          "type": "host",
-          "value": "portafolio.alexpezo.com"
-        }
-      ],
-      "destination": "/portafolio/$1"
-    }
   ]
 }
